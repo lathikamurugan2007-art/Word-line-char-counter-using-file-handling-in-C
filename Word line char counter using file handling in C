@@ -1,0 +1,14 @@
+#include <stdio.h>
+#include <string.h>
+int main(){
+    FILE *f; char line[200];
+    int words=0, lines=0, chars=0;
+    f=fopen("data.txt","r");
+    if(!f){printf("File missing\n"); return 0;}
+    while(fgets(line,sizeof(line),f)){
+        lines++; chars+=strlen(line);
+        for(int i=0;line[i];i++) if(line[i]==' '||line[i]=='\n') words++;
+    }
+    fclose(f);
+    printf("Chars=%d Words=%d Lines=%d\n",chars,words,lines);
+}
